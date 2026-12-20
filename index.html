@@ -1,43 +1,1009 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="live">
 <head>
   <meta charset="UTF-8">
-  <title>Accurate Power Control - Brochure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accurate Power Control designs and manufactures LT, PCC, MCC, PLC, instrument and electrical control panels in Ahmedabad, Gujarat. C.P.R.I. approved. Full website coming soon — view the company profile.">
+  <meta name="theme-color" content="#0e1216">
+  <meta property="og:title" content="Accurate Power Control — Electrical control panels, Ahmedabad">
+  <meta property="og:description" content="LT, PCC, MCC, PLC and custom control panels. Designed, built, wired and tested in Ahmedabad.">
+  <meta property="og:image" content="https://accuratepowercontrol.com/assets/work/control-desk.webp">
+  <meta property="og:type" content="website">
+  <title>Accurate Power Control — Electrical control panels, Ahmedabad</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c4161f'/%3E%3Cpath fill='%23fff' d='M17.2 4.2 8.2 17.2h6.2L12.6 27.8 24.4 13.4h-6.4L17.2 4.2z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.remove("live");</script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-    }
-    iframe {
-      border: none;
-      width: 100%;
-      height: 100vh;
-    }
-    /* styling for coming soon */
-    .blinking-coming-soon {
-        position: fixed;
-        top: 15px;
-        left: 20px;
-        font-size: 18px;
-        color: #dc3545;
-        font-weight: bold;
-        animation: blink 1s step-start infinite;
-        z-index: 9999;
-        font-family: Arial, sans-serif;
+    :root {
+      /* enclosure greys */
+      --ral: #e7e9e6;
+      --ral-hi: #f5f6f4;
+      --ral-lo: #d6dad6;
+      --steel: #b4bab5;
+      --ink: #14181b;
+      --muted: #565f65;
+      --graphite: #0e1216;
+      --graphite-2: #171c21;
+      --on-dark: #e9ece9;
+      --on-dark-muted: #98a2a8;
+      /* brand + phase colours */
+      --red: #c4161f;
+      --red-deep: #9a0f17;
+      --ph-r: #dc2630;
+      --ph-y: #f2b705;
+      --ph-b: #1d63c9;
+
+      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+      --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+      --wrap: min(1200px, calc(100% - 48px));
+      --rail: 84px;
+      --pad: 104px;
+      --header: 68px;
     }
 
-    @keyframes blink {
-        50% {
-        opacity: 0;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 18px); }
+    body {
+      margin: 0;
+      background: var(--ral);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    h1, h2, h3, p, figure { margin: 0; }
+    ::selection { background: var(--red); color: #fff; }
+    :focus-visible { outline: 2px solid var(--ph-y); outline-offset: 3px; }
+
+    .wrap { width: var(--wrap); margin-inline: auto; }
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 4px;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---------- header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--header);
+      background: rgba(245, 246, 244, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--steel);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand img { height: 38px; width: auto; }
+    .nav { display: flex; gap: 4px; }
+    .nav a {
+      font-family: var(--mono);
+      font-size: 12.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      padding: 8px 12px; border-radius: 3px;
+      color: var(--muted);
+    }
+    .nav a b { color: var(--red); font-weight: 600; margin-right: 6px; }
+    .nav a:hover { background: var(--ink); color: #fff; }
+    .nav a:hover b { color: var(--ph-y); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--mono); font-size: 12px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .lamp {
+      width: 11px; height: 11px; border-radius: 50%; flex: none;
+      background: #7a5d06;
+      box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.28);
+    }
+    .live .lamp {
+      background: radial-gradient(circle at 35% 30%, #fff3bf, var(--ph-y) 55%);
+      box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.22), 0 0 12px 2px rgba(242, 183, 5, 0.75);
+      animation: commissioning 1.6s steps(2, jump-none) infinite;
+    }
+    @keyframes commissioning { 50% { opacity: 0.35; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 20px;
+      border: 1.5px solid transparent; border-radius: 4px;
+      font-family: var(--mono); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.16s;
+    }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-deep); transform: translateY(-1px); }
+    .btn-line { border-color: currentColor; background: transparent; }
+    .btn-line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .on-dark .btn-line:hover { background: #fff; border-color: #fff; color: var(--ink); }
+    .btn-sm { min-height: 38px; padding: 0 14px; font-size: 12px; }
+
+    /* ---------- the bus: every section is a feeder bay ---------- */
+    .bay {
+      position: relative;
+      padding: var(--pad) 0 var(--pad) var(--rail);
+    }
+    .bay::before, .bay::after {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 16px;
+    }
+    .bay::before {
+      background: linear-gradient(90deg,
+        var(--ph-r) 0 3px, transparent 3px 6.5px,
+        var(--ph-y) 6.5px 9.5px, transparent 9.5px 13px,
+        var(--ph-b) 13px 16px);
+    }
+    .bay::after {
+      background: repeating-linear-gradient(180deg, transparent 0 96px, rgba(255, 255, 255, 0.9) 96px 110px);
+      -webkit-mask-image: linear-gradient(90deg, #000 0 3px, transparent 3px 6.5px, #000 6.5px 9.5px, transparent 9.5px 13px, #000 13px 16px);
+      mask-image: linear-gradient(90deg, #000 0 3px, transparent 3px 6.5px, #000 6.5px 9.5px, transparent 9.5px 13px, #000 13px 16px);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .live .bay::after { opacity: 1; animation: flow 1.5s linear infinite; }
+    @keyframes flow { to { background-position-y: 110px; } }
+    html:not(.live) .bay::before { filter: saturate(0.25) brightness(0.8); transition: filter 0.4s; }
+    .bay.end::before, .bay.end::after { bottom: auto; height: calc(var(--pad) + 22px); }
+
+    .head { position: relative; margin-bottom: 44px; }
+    .tap {
+      position: absolute; left: calc(var(--rail) * -1); top: 0;
+      width: var(--rail); height: 28px;
+      color: var(--ink);
+    }
+    .on-dark .tap { color: var(--on-dark); }
+    .tag {
+      display: flex; align-items: center; gap: 10px;
+      min-height: 28px;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tag b {
+      background: var(--ink); color: #fff;
+      padding: 3px 8px; border-radius: 2px; font-weight: 600; letter-spacing: 0.08em;
+    }
+    .on-dark .tag { color: var(--on-dark-muted); }
+    .on-dark .tag b { background: #fff; color: var(--ink); }
+    h1, h2 {
+      font-family: var(--display); font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.92;
+    }
+    h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); margin-top: 14px; max-width: 18ch; text-wrap: balance; }
+    .head-row { display: flex; justify-content: space-between; align-items: end; gap: 32px; }
+    .head-row > p { max-width: 40ch; color: var(--muted); }
+    .on-dark .head-row > p { color: var(--on-dark-muted); }
+
+    .on-dark { background: var(--graphite); color: var(--on-dark); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(700px 420px at 82% 38%, rgba(196, 22, 31, 0.2), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 100% 32px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 32px 100%,
+        var(--graphite);
+    }
+    .hero .bay { padding-top: 76px; padding-bottom: 84px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 56px; align-items: center;
+    }
+    .supply {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--on-dark-muted);
+      position: absolute; left: 28px; top: 22px;
+    }
+    .hero .status { color: var(--ph-y); margin-bottom: 26px; }
+    h1 { font-size: clamp(3.3rem, 7.2vw, 6.4rem); }
+    h1 em { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
+    .hero h1 em { color: #ff3b3f; }
+    .lede { margin-top: 26px; max-width: 50ch; font-size: 1.1rem; color: #c3cacd; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    /* rating plate */
+    .plate {
+      margin-top: 44px;
+      display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
+      background: linear-gradient(180deg, #d9dcd8, #bfc4c0);
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 5px;
+      width: fit-content; max-width: 100%;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 14px 30px -18px #000;
+      position: relative;
+    }
+    .plate > div {
+      padding: 9px 18px 10px;
+      border: 1px solid rgba(20, 24, 27, 0.55);
+      margin: -0.5px;
+    }
+    .plate dt, .plate .k {
+      display: block;
+      font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #4a5257;
+    }
+    .plate .v {
+      display: block; margin-top: 1px;
+      font-family: var(--display); font-weight: 700; font-size: 1.32rem; letter-spacing: 0.03em; text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* the panel drawing */
+    .panel-wrap { position: relative; max-width: 470px; margin-inline: auto; width: 100%; }
+    .panel { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.55)); }
+    .panel text { font-family: var(--mono); }
+    .panel .np { fill: #f2f3f1; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; }
+    .panel .cap { fill: #4d555a; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; }
+    .panel .big { font-family: var(--display); font-weight: 800; font-size: 40px; fill: rgba(20, 24, 27, 0.13); }
+    .panel .door-title { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; fill: var(--ink); }
+
+    .pl { transition: fill 0.25s, filter 0.25s; }
+    .pl-r { fill: #5d1418; } .pl-y { fill: #5e4a0a; } .pl-b { fill: #142c52; }
+    .live .pl-r { fill: #ff3b44; filter: drop-shadow(0 0 7px rgba(255, 59, 68, 0.95)); }
+    .live .pl-y { fill: #ffd21f; filter: drop-shadow(0 0 7px rgba(255, 210, 31, 0.95)); transition-delay: 0.08s; }
+    .live .pl-b { fill: #3f8cff; filter: drop-shadow(0 0 7px rgba(63, 140, 255, 0.95)); transition-delay: 0.16s; }
+
+    .needle { transform: rotate(-50deg); transition: transform 1.2s cubic-bezier(0.3, 1.45, 0.5, 1); }
+    .needle-v { transform-origin: 93px 184px; }
+    .needle-a { transform-origin: 193px 184px; }
+    .live .needle-v { transform: rotate(33deg); }
+    .live .needle-a { transform: rotate(4deg); animation: load 5s ease-in-out 1.3s infinite alternate; }
+    @keyframes load { 0% { transform: rotate(4deg); } 40% { transform: rotate(11deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(7deg); } }
+
+    .mains { cursor: pointer; outline: none; }
+    .mains .knob { transform-origin: 360px 180px; transform: rotate(-90deg); transition: transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .live .mains .knob { transform: rotate(0deg); }
+    .mains:hover .grip { fill: #e0222c; }
+    .mains:focus-visible .ring { stroke: var(--ph-y); stroke-width: 3; }
+
+    .door { cursor: pointer; }
+    .door .face { transition: fill 0.16s, stroke 0.16s; }
+    .door:hover .face, .door:focus-visible .face { fill: #fbfcfa; stroke: var(--red); }
+    .door .go { transition: transform 0.16s; }
+    .door:hover .go { transform: translateX(4px); }
+    .door:focus-visible { outline: none; }
+
+    .readout {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap;
+      margin-top: 20px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--on-dark-muted);
+    }
+    .readout > span { white-space: nowrap; }
+    .readout strong { color: #6b7479; font-weight: 600; }
+    .live .readout strong { color: #6ff09a; text-shadow: 0 0 10px rgba(111, 240, 154, 0.6); }
+    .readout .state-on { display: none; } .live .readout .state-on { display: inline; }
+    .live .readout .state-off { display: none; }
+
+    /* ---------- range ---------- */
+    .cubicles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cubicle {
+      position: relative;
+      background: linear-gradient(180deg, var(--ral-hi), #eceeeb);
+      border: 1px solid var(--steel);
+      border-radius: 5px;
+      padding: 22px 24px 26px 34px;
+      min-height: 250px;
+      box-shadow: 0 1px 0 #fff inset, 0 18px 28px -26px rgba(20, 24, 27, 0.6);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .cubicle::before { /* hinges */
+      content: ""; position: absolute; left: -1px; top: 28px; bottom: 28px; width: 7px;
+      background: linear-gradient(180deg, #8d948f 0 26px, transparent 26px calc(100% - 26px), #8d948f calc(100% - 26px));
+      border-radius: 0 2px 2px 0;
+    }
+    .cubicle:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 1px 0 #fff inset, 0 26px 34px -24px rgba(20, 24, 27, 0.7); }
+    .cubicle-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .nameplate {
+      display: inline-block;
+      background: var(--ink); color: #f4f5f3;
+      font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em;
+      padding: 5px 10px; border-radius: 2px;
+      box-shadow: 0 0 0 1px #fff inset, 0 0 0 2px var(--ink);
+      outline: 0;
+    }
+    .ref { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: #7b858a; }
+    .sym { width: 98px; height: 72px; margin: 24px 0 18px; color: var(--ink); }
+    .sym .acc { stroke: var(--red); }
+    .cubicle h3 {
+      font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .cubicle p { margin-top: 10px; color: var(--muted); font-size: 0.98rem; }
+    .cubicle.service {
+      background: linear-gradient(170deg, #d51b25, var(--red-deep));
+      border-color: #7d0c13; color: #fff;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 18px 28px -22px rgba(154, 15, 23, 0.9);
+    }
+    .cubicle.service::before { background: linear-gradient(180deg, #5d0a10 0 26px, transparent 26px calc(100% - 26px), #5d0a10 calc(100% - 26px)); }
+    .cubicle.service .nameplate { background: #fff; color: var(--red-deep); box-shadow: none; }
+    .cubicle.service .ref { color: rgba(255, 255, 255, 0.7); }
+    .cubicle.service h3 { margin-top: 26px; }
+    .cubicle.service ul { list-style: none; margin: 16px 0 0; padding: 0; }
+    .cubicle.service li {
+      padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 500; font-size: 0.98rem;
+      display: flex; gap: 12px; align-items: baseline;
+    }
+    .cubicle.service li span { font-family: var(--mono); font-size: 11px; opacity: 0.75; }
+
+    /* ---------- works ---------- */
+    .works { background: var(--ral-hi); border-block: 1px solid var(--steel); }
+    .line { display: grid; grid-template-columns: repeat(6, 1fr); list-style: none; margin: 0; padding: 0; counter-reset: st; }
+    .line li { position: relative; padding: 34px 20px 0 0; counter-increment: st; }
+    .line li::before { /* conductor */
+      content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--ink);
+    }
+    .line li:last-child::before { right: auto; width: calc(100% - 20px); }
+    .line li::after { /* terminal */
+      content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px;
+      background: var(--ral-hi); border: 2px solid var(--ink); border-radius: 50%;
+      box-shadow: inset 0 0 0 3px var(--ral-hi), inset 0 0 0 8px var(--red);
+    }
+    .line .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--red); font-weight: 600; }
+    .line .n::before { content: "ST-0" counter(st); }
+    .line h3 {
+      margin-top: 6px;
+      font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.02;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .line p { margin-top: 8px; color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+    .after {
+      margin-top: 44px; padding: 18px 22px;
+      border: 1.5px dashed var(--steel); border-radius: 5px;
+      display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap;
+      color: var(--muted);
+    }
+    .after b { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+
+    /* ---------- projects ---------- */
+    .projects { background: var(--graphite); }
+    .shots { columns: 4; column-gap: 14px; }
+    .shot {
+      display: block; width: 100%; padding: 0; margin: 0 0 14px; border: 0; background: #1c2227;
+      break-inside: avoid; position: relative; overflow: hidden; border-radius: 4px; cursor: zoom-in;
+      text-align: left;
+    }
+    .shot img { width: 100%; height: auto; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .shot:hover img { transform: scale(1.035); }
+    .shot span {
+      position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px);
+      background: var(--ink); color: #fff;
+      font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+    }
+    dialog.lightbox {
+      border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible;
+    }
+    dialog.lightbox::backdrop { background: rgba(8, 10, 12, 0.9); }
+    dialog.lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 4px; margin-inline: auto; }
+    dialog.lightbox p { color: #fff; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 12px; text-align: center; }
+    dialog.lightbox form { position: absolute; right: 0; top: -46px; }
+    dialog.lightbox button { background: #fff; color: var(--ink); border: 0; border-radius: 3px; height: 36px; padding: 0 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; }
+
+    /* ---------- clients ---------- */
+    .ferrules { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .ferrules li {
+      display: flex; align-items: stretch;
+      background: #fff; border: 1px solid var(--steel); border-radius: 3px; overflow: hidden;
+      font-weight: 500; font-size: 0.98rem;
+    }
+    .ferrules li::before {
+      content: attr(data-n);
+      display: grid; place-items: center; min-width: 34px; padding: 0 6px;
+      background: var(--ph-y); color: var(--ink);
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+    }
+    .ferrules li span { padding: 9px 14px; }
+
+    /* ---------- profile viewer ---------- */
+    .profile { background: var(--ral-lo); border-top: 1px solid var(--steel); }
+    .viewer {
+      background: var(--graphite); border-radius: 6px; overflow: hidden;
+      box-shadow: 0 34px 50px -34px rgba(20, 24, 27, 0.75);
+    }
+    .viewer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 12px 14px 12px 18px; color: var(--on-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .viewer-bar .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-muted); }
+    .viewer-bar .meta strong { color: #fff; font-weight: 600; }
+    .viewer-actions { display: flex; gap: 8px; }
+    .sheet { position: relative; aspect-ratio: 16 / 9; background: #fff; }
+    .sheet img { width: 100%; height: 100%; object-fit: contain; }
+    .sheet button {
+      position: absolute; top: 50%; translate: 0 -50%;
+      width: 46px; height: 46px; border-radius: 50%; border: 0;
+      background: rgba(14, 18, 22, 0.86); color: #fff; cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.16s;
+    }
+    .sheet button:hover { background: var(--red); }
+    .sheet button svg { width: 18px; height: 18px; }
+    .sheet .prev { left: 12px; } .sheet .next { right: 12px; }
+    .thumbs { display: flex; gap: 8px; padding: 12px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+    .thumbs button {
+      flex: none; width: 112px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 3px;
+      background: #fff; overflow: hidden; cursor: pointer; opacity: 0.55; transition: opacity 0.16s, border-color 0.16s;
+    }
+    .thumbs button:hover { opacity: 0.9; }
+    .thumbs button[aria-current="true"] { opacity: 1; border-color: var(--ph-y); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- contact ---------- */
+    .site-footer { background: var(--graphite); color: var(--on-dark); }
+    .site-footer .bay { padding-bottom: 40px; }
+    .site-footer h2 { max-width: 14ch; font-size: clamp(2.8rem, 6vw, 5rem); }
+    .site-footer h2 em { font-style: normal; color: #ff3b3f; }
+    .earth { position: absolute; left: -8px; top: calc(var(--pad) + 22px); width: 32px; height: 34px; color: var(--on-dark-muted); }
+    .contact-lede { margin-top: 20px; max-width: 46ch; color: #c3cacd; font-size: 1.08rem; }
+    .terminals { display: grid; grid-template-columns: 0.9fr 1.2fr 1.3fr; gap: 14px; margin-top: 48px; }
+    .terminal {
+      background: var(--graphite-2); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 5px;
+      padding: 20px 22px 22px; font-style: normal;
+    }
+    .terminal .k {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted);
+    }
+    .terminal .k b { background: var(--ph-y); color: var(--ink); padding: 2px 7px; border-radius: 2px; font-weight: 600; }
+    .terminal a { display: block; text-decoration: none; font-weight: 500; font-size: 1.06rem; padding: 3px 0; overflow-wrap: anywhere; }
+    .terminal a:hover { color: var(--ph-y); }
+    .terminal .tel { font-family: var(--display); font-weight: 700; font-size: 1.7rem; letter-spacing: 0.03em; line-height: 1.25; }
+    .terminal address { font-style: normal; color: #d3d8da; }
+    .terminal .map { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ph-y); }
+    .legal {
+      margin-top: 64px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-muted);
+    }
+    .legal img { height: 30px; width: auto; background: #fff; padding: 4px 8px; border-radius: 3px; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1080px) {
+      .nav { display: none; }
+      .cubicles { grid-template-columns: repeat(2, 1fr); }
+      .shots { columns: 3; }
+      .line { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+      .line li:nth-child(3)::before { right: auto; width: calc(100% - 20px); }
+      .terminals { grid-template-columns: 1fr 1fr; }
+      .terminals .terminal:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px) {
+      :root { --pad: 76px; --rail: 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 52px; }
+      .panel-wrap { max-width: 400px; }
+      .head-row { flex-direction: column; align-items: start; gap: 16px; }
+      .shots { columns: 2; }
+      .plate { grid-template-columns: repeat(2, auto); }
+    }
+    @media (max-width: 640px) {
+      :root { --wrap: calc(100% - 32px); --pad: 60px; --rail: 26px; --header: 60px; }
+      body { font-size: 16px; }
+      .brand img { height: 30px; }
+      .header-actions .status { display: none; }
+      .tap { display: none; }
+      .bay::before, .bay::after { width: 10px; }
+      .bay::before { background: linear-gradient(90deg, var(--ph-r) 0 2px, transparent 2px 4px, var(--ph-y) 4px 6px, transparent 6px 8px, var(--ph-b) 8px 10px); }
+      .bay::after { -webkit-mask-image: none; mask-image: none; display: none; }
+      .earth { left: -11px; }
+      .supply { display: none; }
+      .hero .bay { padding-top: 44px; padding-bottom: 60px; }
+      .cubicles, .terminals { grid-template-columns: 1fr; }
+      .cubicle { min-height: 0; }
+      .line { grid-template-columns: 1fr 1fr; }
+      .line li:nth-child(3)::before { right: 0; width: auto; }
+      .line li:nth-child(even)::before { right: auto; width: calc(100% - 20px); }
+      .plate { width: 100%; grid-template-columns: 1fr 1fr; }
+      .plate > div { padding: 8px 12px 9px; }
+      .plate .v { font-size: 1.12rem; }
+      .thumbs button { width: 84px; }
+      .sheet button { width: 38px; height: 38px; }
+      .viewer-actions { width: 100%; }
+      .viewer-actions .btn { flex: 1; }
+      .hero-cta .btn { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="blinking-coming-soon">Website Coming Soon...</div>
-  <h1>Welcome to Accurate Power Control</h1>
-  <p>View our brochure below:</p>
-  <iframe src="ACCURATE POWER CONTROL (4).pdf"></iframe>
+  <a class="skip" href="#range">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Accurate Power Control, back to top">
+        <img src="assets/logo.webp" alt="APC — Accurate Power Control" width="640" height="125">
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#range"><b>F1</b>Range</a>
+        <a href="#works"><b>F2</b>Works</a>
+        <a href="#projects"><b>F3</b>Projects</a>
+        <a href="#clients"><b>F4</b>Clients</a>
+        <a href="#profile"><b>F5</b>Profile</a>
+        <a href="#contact"><b>F6</b>Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="status"><span class="lamp" aria-hidden="true"></span>Full site commissioning</span>
+        <a class="btn btn-red btn-sm" href="tel:+918200469243">Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ INCOMER ============ -->
+    <section class="hero on-dark">
+      <div class="wrap bay">
+        <span class="supply" aria-hidden="true">&#9660; Incoming supply &middot; 3 ph &middot; 50 Hz</span>
+        <div class="hero-grid">
+          <div>
+            <p class="status"><span class="lamp" aria-hidden="true"></span>Full website under commissioning</p>
+            <h1>Accurate to the last <em>termination.</em></h1>
+            <p class="lede">
+              Accurate Power Control designs and manufactures LT, PCC, MCC, PLC, instrument and electrical control panels in Ahmedabad &mdash; cut, formed, coated, wired and tested for the job they are going to do.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-red" href="#profile">
+                View company profile
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+              <a class="btn btn-line" href="#contact">Send an enquiry</a>
+            </div>
+            <dl class="plate" aria-label="Company rating plate">
+              <div><dt>Make</dt><dd class="v" style="margin-left:0">APC</dd></div>
+              <div><dt>Established</dt><dd class="v" style="margin-left:0">2018</dd></div>
+              <div><dt>Approval</dt><dd class="v" style="margin-left:0">C.P.R.I.</dd></div>
+              <div><dt>Works</dt><dd class="v" style="margin-left:0">Ahmedabad, IN</dd></div>
+            </dl>
+          </div>
+
+          <div class="panel-wrap">
+            <svg class="panel" viewBox="0 0 480 620" role="group" aria-label="Drawing of a control panel. Each compartment door links to a section of this page.">
+              <defs>
+                <linearGradient id="ral" x1="0" x2="1"><stop offset="0" stop-color="#c9cdc9"/><stop offset=".06" stop-color="#e2e5e1"/><stop offset=".94" stop-color="#dcdfdb"/><stop offset="1" stop-color="#b9beb9"/></linearGradient>
+                <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f2ef"/><stop offset="1" stop-color="#e2e5e1"/></linearGradient>
+                <radialGradient id="dial" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eef0ec"/></radialGradient>
+              </defs>
+
+              <!-- carcass -->
+              <rect x="28" y="574" width="424" height="30" fill="#23282c"/>
+              <rect x="28" y="574" width="424" height="5" fill="#111"/>
+              <rect x="20" y="14" width="440" height="562" rx="5" fill="url(#ral)" stroke="#8d948f"/>
+              <!-- busbar chamber -->
+              <rect x="34" y="24" width="412" height="28" rx="2" fill="#cfd3cf" stroke="#9aa19c"/>
+              <g stroke="#9aa19c" stroke-width="1.5"><path d="M46 32h70M46 38h70M46 44h70M364 32h70M364 38h70M364 44h70"/></g>
+              <rect x="150" y="29" width="180" height="18" rx="1.5" fill="#14181b"/>
+              <text class="np" x="240" y="41.500" text-anchor="middle">ACCURATE POWER CONTROL</text>
+
+              <!-- incomer door -->
+              <rect x="34" y="60" width="412" height="196" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+              <rect x="50" y="74" width="104" height="20" rx="1.500" fill="#14181b"/>
+              <text class="np" x="102" y="87.500" text-anchor="middle">I/C INCOMER</text>
+
+              <!-- phase lamps -->
+              <g>
+                <g fill="#2a2f33"><circle cx="186" cy="84" r="11.500"/><circle cx="216" cy="84" r="11.500"/><circle cx="246" cy="84" r="11.500"/></g>
+                <circle class="pl pl-r" cx="186" cy="84" r="8"/>
+                <circle class="pl pl-y" cx="216" cy="84" r="8"/>
+                <circle class="pl pl-b" cx="246" cy="84" r="8"/>
+                <g fill="#fff" opacity=".55"><circle cx="183.500" cy="81" r="2.200"/><circle cx="213.500" cy="81" r="2.200"/><circle cx="243.500" cy="81" r="2.200"/></g>
+              </g>
+
+              <!-- voltmeter -->
+              <rect x="50" y="112" width="86" height="86" rx="4" fill="#1c2125"/>
+              <rect x="56" y="118" width="74" height="74" rx="2" fill="url(#dial)"/>
+              <path d="M62.400 158.300A40 40 0 0 1 123.600 158.300" fill="none" stroke="#14181b" stroke-width="1.200"/>
+              <path d="M62.400 158.300A40 40 0 0 1 123.600 158.300" fill="none" stroke="#14181b" stroke-width="6" stroke-dasharray="1.300 10.330"/>
+              <text class="cap" x="62" y="187">V</text>
+              <text class="cap" x="124" y="187" text-anchor="end" font-size="7">500</text>
+              <line class="needle needle-v" x1="93" y1="184" x2="93" y2="146" stroke="#c4161f" stroke-width="1.800" stroke-linecap="round"/>
+              <circle cx="93" cy="184" r="4" fill="#14181b"/>
+
+              <!-- ammeter -->
+              <rect x="150" y="112" width="86" height="86" rx="4" fill="#1c2125"/>
+              <rect x="156" y="118" width="74" height="74" rx="2" fill="url(#dial)"/>
+              <path d="M162.400 158.300A40 40 0 0 1 223.600 158.300" fill="none" stroke="#14181b" stroke-width="1.200"/>
+              <path d="M162.400 158.300A40 40 0 0 1 223.600 158.300" fill="none" stroke="#14181b" stroke-width="6" stroke-dasharray="1.300 10.330"/>
+              <text class="cap" x="162" y="187">A</text>
+              <line class="needle needle-a" x1="193" y1="184" x2="193" y2="146" stroke="#c4161f" stroke-width="1.800" stroke-linecap="round"/>
+              <circle cx="193" cy="184" r="4" fill="#14181b"/>
+
+              <text class="cap" x="50" y="222">R &middot; Y &middot; B HEALTHY</text>
+              <text class="cap" x="50" y="238" opacity=".7">415 V &middot; 3 PH &middot; 50 HZ</text>
+
+              <!-- main switch -->
+              <g class="mains" id="mains" role="switch" tabindex="0" aria-checked="true" aria-label="Main incomer switch: energises the page">
+                <rect x="296" y="76" width="128" height="164" rx="4" fill="#d3d7d3" stroke="#9aa19c"/>
+                <text class="cap" x="360" y="96" text-anchor="middle">MAIN SWITCH</text>
+                <rect class="ring" x="316" y="136" width="88" height="88" rx="6" fill="#1c2125" stroke="#1c2125"/>
+                <circle cx="360" cy="180" r="33" fill="#0d1013" stroke="#3a4146"/>
+                <text x="360" y="126" text-anchor="middle" font-size="13" font-weight="600" fill="#14181b">I</text>
+                <text x="305" y="184.500" text-anchor="middle" font-size="13" font-weight="600" fill="#14181b">O</text>
+                <g class="knob">
+                  <rect class="grip" x="349" y="136" width="22" height="62" rx="7" fill="#c4161f"/>
+                  <rect x="357.500" y="141" width="5" height="16" rx="2.500" fill="#fff" opacity=".9"/>
+                  <circle cx="360" cy="180" r="6" fill="#7d0c13"/>
+                </g>
+              </g>
+
+              <!-- feeder doors (page sections) -->
+              <a class="door" href="#range" aria-label="Feeder 1: product range">
+                <rect class="face" x="34" y="268" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="46" y="280" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="63" y="292.500" text-anchor="middle">F1</text>
+                <text class="big" x="222" y="312" text-anchor="end">01</text>
+                <text class="door-title" x="46" y="330">PRODUCT RANGE</text>
+                <text class="cap" x="46" y="346">LT &middot; PCC &middot; MCC &middot; PLC</text>
+                <path class="go" d="M204 340h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+              <a class="door" href="#works" aria-label="Feeder 2: manufacturing works">
+                <rect class="face" x="246" y="268" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="258" y="280" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="275" y="292.500" text-anchor="middle">F2</text>
+                <text class="big" x="434" y="312" text-anchor="end">02</text>
+                <text class="door-title" x="258" y="330">THE WORKS</text>
+                <text class="cap" x="258" y="346">CUT &middot; BEND &middot; COAT &middot; WIRE</text>
+                <path class="go" d="M416 340h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+              <a class="door" href="#projects" aria-label="Feeder 3: delivered panels">
+                <rect class="face" x="34" y="372" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="46" y="384" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="63" y="396.500" text-anchor="middle">F3</text>
+                <text class="big" x="222" y="416" text-anchor="end">03</text>
+                <text class="door-title" x="46" y="434">DELIVERED PANELS</text>
+                <text class="cap" x="46" y="450">PHOTOS FROM THE FLOOR</text>
+                <path class="go" d="M204 444h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+              <a class="door" href="#clients" aria-label="Feeder 4: clients">
+                <rect class="face" x="246" y="372" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="258" y="384" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="275" y="396.500" text-anchor="middle">F4</text>
+                <text class="big" x="434" y="416" text-anchor="end">04</text>
+                <text class="door-title" x="258" y="434">CLIENTS</text>
+                <text class="cap" x="258" y="450">WHO WE BUILD FOR</text>
+                <path class="go" d="M416 444h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+              <a class="door" href="#profile" aria-label="Feeder 5: company profile brochure">
+                <rect class="face" x="34" y="476" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="46" y="488" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="63" y="500.500" text-anchor="middle">F5</text>
+                <text class="big" x="222" y="520" text-anchor="end">05</text>
+                <text class="door-title" x="46" y="538">COMPANY PROFILE</text>
+                <text class="cap" x="46" y="554">14-PAGE BROCHURE</text>
+                <path class="go" d="M204 548h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+              <a class="door" href="#contact" aria-label="Feeder 6: contact">
+                <rect class="face" x="246" y="476" width="200" height="92" rx="3" fill="url(#door)" stroke="#9aa19c"/>
+                <rect x="258" y="488" width="34" height="18" rx="1.500" fill="#14181b"/><text class="np" x="275" y="500.500" text-anchor="middle">F6</text>
+                <text class="big" x="434" y="520" text-anchor="end">06</text>
+                <text class="door-title" x="258" y="538">CONTACT</text>
+                <text class="cap" x="258" y="554">CALL &middot; EMAIL &middot; VISIT</text>
+                <path class="go" d="M416 548h14m-5-5 5 5-5 5" fill="none" stroke="#c4161f" stroke-width="2"/>
+              </a>
+            </svg>
+            <p class="readout" aria-live="polite">
+              <span>Bus status: <strong><span class="state-on">Live</span><span class="state-off">Isolated</span></strong></span>
+              <span>Try the main switch &#8599;</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F1 RANGE ============ -->
+    <section id="range">
+      <div class="wrap bay">
+        <div class="head">
+          <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+          <p class="tag"><b>F1</b>Product range</p>
+          <div class="head-row">
+            <h2>Five panels. Every one made to order.</h2>
+            <p>Each panel is designed around the application it is going into &mdash; the load, the process and the site &mdash; not picked from a catalogue size.</p>
+          </div>
+        </div>
+
+        <div class="cubicles">
+          <article class="cubicle">
+            <div class="cubicle-top"><span class="nameplate">LT</span><span class="ref">F1.1</span></div>
+            <svg class="sym" viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h68"/><path d="M16 12v10M38 12v10M60 12v10"/><path class="acc" d="M16 22l7 12M38 22l7 12M60 22l7 12"/><path d="M16 36v16M38 36v16M60 36v16"/><path d="M12 19l8 6m0-6-8 6M34 19l8 6m0-6-8 6M56 19l8 6m0-6-8 6" stroke-width="1.500"/></svg>
+            <h3>Customized LT panels</h3>
+            <p>Low-tension panels designed and manufactured for a range of industrial applications.</p>
+          </article>
+          <article class="cubicle">
+            <div class="cubicle-top"><span class="nameplate">PCC</span><span class="ref">F1.2</span></div>
+            <svg class="sym" viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M38 2v12"/><path class="acc" d="M38 14l8 10"/><path d="M38 26v6M6 32h64" /><path d="M14 32v20M30 32v20M46 32v20M62 32v20"/><path d="M10 46l4 6 4-6M26 46l4 6 4-6M42 46l4 6 4-6M58 46l4 6 4-6" stroke-width="1.500"/></svg>
+            <h3>Power control centers</h3>
+            <p>PCC panels for efficient power distribution and control across the plant.</p>
+          </article>
+          <article class="cubicle">
+            <div class="cubicle-top"><span class="nameplate">MCC</span><span class="ref">F1.3</span></div>
+            <svg class="sym" viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M38 2v8"/><path class="acc" d="M38 10l7 9"/><path d="M38 20v4"/><rect x="30" y="24" width="16" height="8"/><path d="M38 32v4"/><circle cx="38" cy="45" r="9"/><path d="M34 49v-8l4 5 4-5v8" stroke-width="1.600"/></svg>
+            <h3>Motor control centers</h3>
+            <p>MCC panels for motor control and protection, feeder by feeder.</p>
+          </article>
+          <article class="cubicle">
+            <div class="cubicle-top"><span class="nameplate">PLC</span><span class="ref">F1.4</span></div>
+            <svg class="sym" viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="18" y="8" width="40" height="40" rx="2"/><path d="M4 16h14M4 26h14M4 36h14M58 16h14M58 26h14M58 36h14"/><path class="acc" d="M26 34h6V22h8v12h6" /><circle cx="4" cy="16" r="1.500" fill="currentColor"/><circle cx="4" cy="26" r="1.500" fill="currentColor"/><circle cx="4" cy="36" r="1.500" fill="currentColor"/></svg>
+            <h3>PLC-based panels</h3>
+            <p>Programmable logic controller panels for automation and control of industrial processes.</p>
+          </article>
+          <article class="cubicle">
+            <div class="cubicle-top"><span class="nameplate">CUSTOM</span><span class="ref">F1.5</span></div>
+            <svg class="sym" viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="64" height="44" rx="2"/><circle cx="24" cy="24" r="9"/><path class="acc" d="M24 24l5-6"/><circle cx="48" cy="18" r="3.500"/><circle cx="60" cy="18" r="3.500"/><path d="M44 32h20M44 40h20M15 40h18"/></svg>
+            <h3>Instrument &amp; control panels</h3>
+            <p>Instrument and electrical control panels built for one specific industrial duty.</p>
+          </article>
+          <article class="cubicle service">
+            <div class="cubicle-top"><span class="nameplate">SERVICE</span><span class="ref">F1.6</span></div>
+            <h3>Beyond the build</h3>
+            <ul>
+              <li><span>01</span>Design and engineering</li>
+              <li><span>02</span>Installation and maintenance</li>
+              <li><span>03</span>Upgradation and retrofitting</li>
+              <li><span>04</span>Troubleshooting and repair</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F2 WORKS ============ -->
+    <section class="works" id="works">
+      <div class="wrap bay">
+        <div class="head">
+          <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+          <p class="tag"><b>F2</b>Manufacturing facility</p>
+          <div class="head-row">
+            <h2>From sheet steel to switch-on.</h2>
+            <p>The enclosure, the finish and the wiring are all part of the panel. Here is the route a job takes through the works.</p>
+          </div>
+        </div>
+
+        <ol class="line">
+          <li><span class="n"></span><h3>Design &amp; engineering</h3><p>The panel is engineered for its application before any metal is cut.</p></li>
+          <li><span class="n"></span><h3>CNC laser cutting</h3><p>Enclosure parts and cut-outs are laser-cut from sheet.</p></li>
+          <li><span class="n"></span><h3>CNC bending</h3><p>Cut parts are formed into doors, frames and compartments.</p></li>
+          <li><span class="n"></span><h3>Powder coating</h3><p>Fabricated parts are powder-coated and oven-cured.</p></li>
+          <li><span class="n"></span><h3>Wiring &amp; assembly</h3><p>Switchgear is mounted, busbars linked and circuits wired.</p></li>
+          <li><span class="n"></span><h3>Testing</h3><p>Checked with insulation testers, clamp meters and multimeters.</p></li>
+        </ol>
+        <p class="after"><b>After dispatch</b>Installation, maintenance, retrofitting, troubleshooting and repair.</p>
+      </div>
+    </section>
+
+    <!-- ============ F3 PROJECTS ============ -->
+    <section class="projects on-dark" id="projects">
+      <div class="wrap bay">
+        <div class="head">
+          <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+          <p class="tag"><b>F3</b>Delivered panels</p>
+          <div class="head-row">
+            <h2>Built, wired, energised.</h2>
+            <p>Panels from our own floor and from site. Select a photo to see it larger.</p>
+          </div>
+        </div>
+
+        <div class="shots" id="shots">
+          <button class="shot" type="button" data-full="assets/work/control-desk.webp"><img src="assets/work/control-desk.webp" width="1200" height="676" alt="Operator control desk with illuminated push buttons, indicator lamps and digital controllers, carrying the APC logo"><span>Control desk</span></button>
+          <button class="shot" type="button" data-full="assets/work/fire-fighting-mcc.webp"><img src="assets/work/fire-fighting-mcc.webp" width="1000" height="1000" loading="lazy" alt="Red multi-compartment MCC panel for a fire fighting system"><span>Fire fighting MCC panel</span></button>
+          <button class="shot" type="button" data-full="assets/work/busbar-switchgear.webp"><img src="assets/work/busbar-switchgear.webp" width="675" height="1200" loading="lazy" alt="Open panel showing switchgear with red, yellow and blue sleeved busbar connections"><span>Busbar connections</span></button>
+          <button class="shot" type="button" data-full="assets/work/panel-lineup-a.webp"><img src="assets/work/panel-lineup-a.webp" width="900" height="1200" loading="lazy" alt="Grey floor-standing panel line-up with an air circuit breaker and rows of indicator lamps"><span>Panel line-up</span></button>
+          <button class="shot" type="button" data-full="assets/work/flameproof-hvac.webp"><img src="assets/work/flameproof-hvac.webp" width="1200" height="795" loading="lazy" alt="Open flameproof enclosure with a wired HVAC control panel inside"><span>Flameproof HVAC panel</span></button>
+          <button class="shot" type="button" data-full="assets/work/indicator-panel.webp"><img src="assets/work/indicator-panel.webp" width="676" height="1200" loading="lazy" alt="Control panel door with lit red indicator lamps, push buttons and digital controllers"><span>Indication and control</span></button>
+          <button class="shot" type="button" data-full="assets/work/plasma-research-retrofit.webp"><img src="assets/work/plasma-research-retrofit.webp" width="1200" height="748" loading="lazy" alt="Retrofitted multi-feeder panels installed at the Institute for Plasma Research"><span>Retrofit &middot; Institute for Plasma Research</span></button>
+          <button class="shot" type="button" data-full="assets/work/feeder-panel.webp"><img src="assets/work/feeder-panel.webp" width="869" height="1200" loading="lazy" alt="Grey multi-feeder distribution panel on a stand"><span>Multi-feeder panel</span></button>
+          <button class="shot" type="button" data-full="assets/work/wire-armoring-control.webp"><img src="assets/work/wire-armoring-control.webp" width="1200" height="900" loading="lazy" alt="Inside of a steel wire armoring machine control panel with drives, contactors and terminals"><span>Steel wire armoring machine control panel</span></button>
+          <button class="shot" type="button" data-full="assets/work/busbar-links.webp"><img src="assets/work/busbar-links.webp" width="676" height="1200" loading="lazy" alt="Colour-coded red, yellow and blue busbar links feeding moulded-case breakers"><span>Colour-coded busbar links</span></button>
+          <button class="shot" type="button" data-full="assets/work/site-panel.webp"><img src="assets/work/site-panel.webp" width="1200" height="676" loading="lazy" alt="Panel line-up installed on site with incoming cables"><span>On site</span></button>
+          <button class="shot" type="button" data-full="assets/work/outdoor-panel.webp"><img src="assets/work/outdoor-panel.webp" width="676" height="1200" loading="lazy" alt="Outdoor panel on a raised stand with its door open"><span>Outdoor panel</span></button>
+          <button class="shot" type="button" data-full="assets/work/panel-lineup-b.webp"><img src="assets/work/panel-lineup-b.webp" width="892" height="1200" loading="lazy" alt="Grey panel with analogue meters, phase lamps and breaker compartments"><span>Metering and breakers</span></button>
+          <button class="shot" type="button" data-full="assets/work/compartment-panel.webp"><img src="assets/work/compartment-panel.webp" width="676" height="1200" loading="lazy" alt="White compartmentalised panel with multiple feeder doors"><span>Compartmentalised panel</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F4 CLIENTS ============ -->
+    <section id="clients">
+      <div class="wrap bay">
+        <div class="head">
+          <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+          <p class="tag"><b>F4</b>Clients</p>
+          <div class="head-row">
+            <h2>Who we build for.</h2>
+            <p>Since 2018: construction, research, dairy, power, plastics and training institutes among them.</p>
+          </div>
+        </div>
+        <ul class="ferrules">
+          <li data-n="01"><span>L&amp;T Construction</span></li>
+          <li data-n="02"><span>Amul</span></li>
+          <li data-n="03"><span>Institute for Plasma Research</span></li>
+          <li data-n="04"><span>Hindustan Construction Company</span></li>
+          <li data-n="05"><span>Transformers &amp; Rectifiers (India) Ltd</span></li>
+          <li data-n="06"><span>Megavolt Power LLP</span></li>
+          <li data-n="07"><span>Apikore</span></li>
+          <li data-n="08"><span>Amrut Plastic Engineers</span></li>
+          <li data-n="09"><span>Rudraveer Electromech Projects</span></li>
+          <li data-n="10"><span>Pragati Technocraft</span></li>
+          <li data-n="11"><span>Marvel Fountains</span></li>
+          <li data-n="12"><span>Brio Agri</span></li>
+          <li data-n="13"><span>Kromme</span></li>
+          <li data-n="14"><span>Industrial Training Institute</span></li>
+          <li data-n="15"><span>Gujarat University</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ F5 PROFILE ============ -->
+    <section class="profile" id="profile">
+      <div class="wrap bay">
+        <div class="head">
+          <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+          <p class="tag"><b>F5</b>Company profile</p>
+          <div class="head-row">
+            <h2>Read the company profile.</h2>
+            <p>Fourteen pages on the company, the facility, the panels and the people to call. Read it here or keep the PDF.</p>
+          </div>
+        </div>
+
+        <div class="viewer" id="viewer">
+          <div class="viewer-bar">
+            <p class="meta"><strong>Sheet <span id="pageNo">01</span></strong> of 14 &nbsp;&middot;&nbsp; Company profile</p>
+            <div class="viewer-actions">
+              <a class="btn btn-line btn-sm" href="ACCURATE%20POWER%20CONTROL%20(4).pdf" target="_blank" rel="noopener">Open PDF</a>
+              <a class="btn btn-red btn-sm" href="ACCURATE%20POWER%20CONTROL%20(4).pdf" download="Accurate-Power-Control-Company-Profile.pdf">Download &middot; 17.9 MB</a>
+            </div>
+          </div>
+          <div class="sheet">
+            <img id="pageImg" src="assets/profile/p01.webp" width="1440" height="810" loading="lazy" alt="Company profile, page 1 of 14">
+            <button class="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button class="next" type="button" aria-label="Next page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+          <div class="thumbs" id="thumbs" aria-label="Brochure pages"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ F6 CONTACT ============ -->
+  <footer class="site-footer on-dark" id="contact">
+    <div class="wrap bay end">
+      <svg class="earth" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 0v14M4 14h24M9 21h14M13 28h6"/></svg>
+      <div class="head">
+        <svg class="tap" viewBox="0 0 84 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="currentColor" stroke="none"/><path d="M8 14h30M18 19l5-10M23 19l5-10M28 19l5-10M38 14l19-9M60 14h18M35 11l6 6M41 11l-6 6"/></svg>
+        <p class="tag"><b>F6</b>Contact</p>
+        <h2>Bring us your <em>single-line diagram.</em></h2>
+        <p class="contact-lede">Or a load list, or a photo of the panel that needs replacing. Call or write to the workshop and tell us what you need controlled.</p>
+      </div>
+
+      <div class="terminals">
+        <div class="terminal">
+          <p class="k"><b>X1</b>Call</p>
+          <a class="tel" href="tel:+918200469243">+91 82004 69243</a>
+          <a class="tel" href="tel:+918160348082">+91 81603 48082</a>
+        </div>
+        <div class="terminal">
+          <p class="k"><b>X2</b>Email</p>
+          <a href="mailto:admin@accuratepowercontrol.com">admin@accuratepowercontrol.com</a>
+          <a href="mailto:accurate.svp@gmail.com">accurate.svp@gmail.com</a>
+        </div>
+        <div class="terminal">
+          <p class="k"><b>X3</b>Visit the works</p>
+          <address>
+            Shed No. 18, Sarjan-30 Industrial Park,<br>
+            Kathwada&ndash;Singarva Road, Odhav Industrial Estate,<br>
+            Kathwada, Ahmedabad, Gujarat 382430
+          </address>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Sarjan-30+Industrial+Park+Kathwada+Singarva+Road+Ahmedabad+382430" target="_blank" rel="noopener">Open in Maps &#8599;</a>
+        </div>
+      </div>
+
+      <div class="legal">
+        <span>&copy; <span id="yr">2026</span> Accurate Power Control &middot; C.P.R.I. approved</span>
+        <span>Full website under commissioning</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <form method="dialog"><button aria-label="Close photo">Close &#10005;</button></form>
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCap"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* main switch */
+      var mains = document.getElementById("mains");
+      function setLive(on) {
+        root.classList.toggle("live", on);
+        mains.setAttribute("aria-checked", on ? "true" : "false");
+      }
+      setTimeout(function () { setLive(true); }, 450);
+      mains.addEventListener("click", function () { setLive(!root.classList.contains("live")); });
+      mains.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); setLive(!root.classList.contains("live")); }
+      });
+
+      /* brochure viewer */
+      var total = 14, page = 1;
+      var img = document.getElementById("pageImg");
+      var no = document.getElementById("pageNo");
+      var thumbs = document.getElementById("thumbs");
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var src = function (n) { return "assets/profile/p" + pad(n) + ".webp"; };
+      for (var i = 1; i <= total; i++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Page " + i);
+        b.dataset.page = i;
+        b.innerHTML = '<img loading="lazy" width="112" height="63" alt="" src="' + src(i) + '">';
+        thumbs.appendChild(b);
+      }
+      function show(n, scrollThumb) {
+        page = ((n - 1 + total) % total) + 1;
+        img.src = src(page);
+        img.alt = "Company profile, page " + page + " of " + total;
+        no.textContent = pad(page);
+        Array.prototype.forEach.call(thumbs.children, function (t) {
+          var cur = Number(t.dataset.page) === page;
+          t.setAttribute("aria-current", cur ? "true" : "false");
+          if (cur && scrollThumb) thumbs.scrollTo({ left: t.offsetLeft - thumbs.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
+        });
+      }
+      show(1, false);
+      thumbs.addEventListener("click", function (e) {
+        var t = e.target.closest("button");
+        if (t) show(Number(t.dataset.page), true);
+      });
+      var viewer = document.getElementById("viewer");
+      viewer.querySelector(".prev").addEventListener("click", function () { show(page - 1, true); });
+      viewer.querySelector(".next").addEventListener("click", function () { show(page + 1, true); });
+      viewer.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") show(page - 1, true);
+        if (e.key === "ArrowRight") show(page + 1, true);
+      });
+      var x0 = null, sheet = viewer.querySelector(".sheet");
+      sheet.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      sheet.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) show(page + (dx < 0 ? 1 : -1), true);
+      });
+
+      /* photo lightbox */
+      var box = document.getElementById("lightbox");
+      var boxImg = document.getElementById("lightboxImg");
+      var boxCap = document.getElementById("lightboxCap");
+      document.getElementById("shots").addEventListener("click", function (e) {
+        var s = e.target.closest(".shot");
+        if (!s || !box.showModal) return;
+        var im = s.querySelector("img");
+        boxImg.src = s.dataset.full;
+        boxImg.alt = im.alt;
+        boxCap.textContent = s.querySelector("span").textContent;
+        box.showModal();
+      });
+      box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+
+      document.getElementById("yr").textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
