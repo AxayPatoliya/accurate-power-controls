@@ -14,7 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.remove("live");</script>
+  <script>
+    document.documentElement.classList.remove("live");
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("apc-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <style>
     :root {
       /* enclosure greys */
@@ -24,6 +32,18 @@
       --steel: #b4bab5;
       --ink: #14181b;
       --muted: #565f65;
+      /* theme-dependent surfaces (light values) */
+      --fg: var(--ink);
+      --chip: var(--ink);
+      --chip-fg: #fff;
+      --chip-accent: var(--ph-y);
+      --header-bg: rgba(245, 246, 244, 0.92);
+      --card: #fff;
+      --cubicle-lo: #eceeeb;
+      --edge-hi: #fff;
+      --hinge: #8d948f;
+      --ref: #7b858a;
+      color-scheme: light;
       --graphite: #0e1216;
       --graphite-2: #171c21;
       --on-dark: #e9ece9;
@@ -46,12 +66,31 @@
       --navrow: 0px;
     }
 
+    :root[data-theme="dark"] {
+      --ral: #1a2026;
+      --ral-hi: #20272e;
+      --ral-lo: #151a1f;
+      --steel: #3a444c;
+      --muted: #a3adb3;
+      --fg: #e9ece9;
+      --chip: #e9ece9;
+      --chip-fg: var(--ink);
+      --chip-accent: var(--red);
+      --header-bg: rgba(21, 26, 31, 0.92);
+      --card: #20272e;
+      --cubicle-lo: #1b2127;
+      --edge-hi: rgba(255, 255, 255, 0.07);
+      --hinge: #56616a;
+      --ref: #8a959b;
+      color-scheme: dark;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + var(--navrow) + 18px); }
     body {
       margin: 0;
       background: var(--ral);
-      color: var(--ink);
+      color: var(--fg);
       font-family: var(--sans);
       font-size: 17px;
       line-height: 1.55;
@@ -68,7 +107,7 @@
     .wrap { width: var(--wrap); margin-inline: auto; }
     .skip {
       position: absolute; left: 12px; top: -60px; z-index: 100;
-      background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 4px;
+      background: var(--chip); color: var(--chip-fg); padding: 10px 14px; border-radius: 4px;
     }
     .skip:focus { top: 12px; }
 
@@ -76,7 +115,7 @@
     .site-header {
       position: sticky; top: 0; z-index: 40;
       height: var(--header);
-      background: rgba(245, 246, 244, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--steel);
@@ -86,6 +125,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand img { height: 38px; width: auto; }
+    [data-theme="dark"] .brand img { background: #f5f6f4; padding: 3px 8px; border-radius: 4px; }
     .nav { display: flex; gap: 4px; }
     .nav a {
       font-family: var(--mono);
@@ -95,8 +135,8 @@
       color: var(--muted);
     }
     .nav a b { color: var(--red); font-weight: 600; margin-right: 6px; }
-    .nav a:hover { background: var(--ink); color: #fff; }
-    .nav a:hover b { color: var(--ph-y); }
+    .nav a:hover { background: var(--chip); color: var(--chip-fg); }
+    .nav a:hover b { color: var(--chip-accent); }
     .header-actions { display: flex; align-items: center; gap: 14px; }
 
     .status {
@@ -130,9 +170,22 @@
     .btn-red { background: var(--red); color: #fff; }
     .btn-red:hover { background: var(--red-deep); transform: translateY(-1px); }
     .btn-line { border-color: currentColor; background: transparent; }
-    .btn-line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-line:hover { background: var(--chip); border-color: var(--chip); color: var(--chip-fg); }
     .on-dark .btn-line:hover { background: #fff; border-color: #fff; color: var(--ink); }
     .btn-sm { min-height: 38px; padding: 0 14px; font-size: 12px; }
+
+    .theme-toggle {
+      display: grid; place-items: center; flex: none;
+      width: 38px; height: 38px; padding: 0;
+      background: transparent; border: 1.5px solid var(--steel); border-radius: 4px;
+      color: var(--fg); cursor: pointer;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .theme-toggle:hover { background: var(--chip); border-color: var(--chip); color: var(--chip-fg); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .i-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .i-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
     /* ---------- the bus: every section is a feeder bay ---------- */
     .bay {
@@ -164,7 +217,7 @@
     .tap {
       position: absolute; left: calc(var(--rail) * -1); top: 0;
       width: var(--rail); height: 28px;
-      color: var(--ink);
+      color: var(--fg);
     }
     .on-dark .tap { color: var(--on-dark); }
     .tag {
@@ -175,7 +228,7 @@
       color: var(--muted);
     }
     .tag b {
-      background: var(--ink); color: #fff;
+      background: var(--chip); color: var(--chip-fg);
       padding: 3px 8px; border-radius: 2px; font-weight: 600; letter-spacing: 0.08em;
     }
     .on-dark .tag { color: var(--on-dark-muted); }
@@ -296,31 +349,31 @@
     .cubicles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .cubicle {
       position: relative;
-      background: linear-gradient(180deg, var(--ral-hi), #eceeeb);
+      background: linear-gradient(180deg, var(--ral-hi), var(--cubicle-lo));
       border: 1px solid var(--steel);
       border-radius: 5px;
       padding: 22px 24px 26px 34px;
       min-height: 250px;
-      box-shadow: 0 1px 0 #fff inset, 0 18px 28px -26px rgba(20, 24, 27, 0.6);
+      box-shadow: 0 1px 0 var(--edge-hi) inset, 0 18px 28px -26px rgba(20, 24, 27, 0.6);
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
     .cubicle::before { /* hinges */
       content: ""; position: absolute; left: -1px; top: 28px; bottom: 28px; width: 7px;
-      background: linear-gradient(180deg, #8d948f 0 26px, transparent 26px calc(100% - 26px), #8d948f calc(100% - 26px));
+      background: linear-gradient(180deg, var(--hinge) 0 26px, transparent 26px calc(100% - 26px), var(--hinge) calc(100% - 26px));
       border-radius: 0 2px 2px 0;
     }
-    .cubicle:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 1px 0 #fff inset, 0 26px 34px -24px rgba(20, 24, 27, 0.7); }
+    .cubicle:hover { transform: translateY(-3px); border-color: var(--fg); box-shadow: 0 1px 0 var(--edge-hi) inset, 0 26px 34px -24px rgba(20, 24, 27, 0.7); }
     .cubicle-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .nameplate {
       display: inline-block;
-      background: var(--ink); color: #f4f5f3;
+      background: var(--chip); color: var(--chip-fg);
       font-family: var(--mono); font-weight: 600; font-size: 12px; letter-spacing: 0.14em;
       padding: 5px 10px; border-radius: 2px;
-      box-shadow: 0 0 0 1px #fff inset, 0 0 0 2px var(--ink);
+      box-shadow: 0 0 0 1px var(--chip-fg) inset, 0 0 0 2px var(--chip);
       outline: 0;
     }
-    .ref { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: #7b858a; }
-    .sym { width: 98px; height: 72px; margin: 24px 0 18px; color: var(--ink); }
+    .ref { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: var(--ref); }
+    .sym { width: 98px; height: 72px; margin: 24px 0 18px; color: var(--fg); }
     .sym .acc { stroke: var(--red); }
     .cubicle h3 {
       font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1;
@@ -333,6 +386,7 @@
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 18px 28px -22px rgba(154, 15, 23, 0.9);
     }
     .cubicle.service::before { background: linear-gradient(180deg, #5d0a10 0 26px, transparent 26px calc(100% - 26px), #5d0a10 calc(100% - 26px)); }
+    .cubicle.service:hover { border-color: #7d0c13; }
     .cubicle.service .nameplate { background: #fff; color: var(--red-deep); box-shadow: none; }
     .cubicle.service .ref { color: rgba(255, 255, 255, 0.7); }
     .cubicle.service h3 { margin-top: 26px; }
@@ -349,12 +403,12 @@
     .line { display: grid; grid-template-columns: repeat(6, 1fr); list-style: none; margin: 0; padding: 0; counter-reset: st; }
     .line li { position: relative; padding: 34px 20px 0 0; counter-increment: st; }
     .line li::before { /* conductor */
-      content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--ink);
+      content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--fg);
     }
     .line li:last-child::before { right: auto; width: calc(100% - 20px); }
     .line li::after { /* terminal */
       content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 16px;
-      background: var(--ral-hi); border: 2px solid var(--ink); border-radius: 50%;
+      background: var(--ral-hi); border: 2px solid var(--fg); border-radius: 50%;
       box-shadow: inset 0 0 0 3px var(--ral-hi), inset 0 0 0 8px var(--red);
     }
     .line .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--red); font-weight: 600; }
@@ -371,7 +425,7 @@
       display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap;
       color: var(--muted);
     }
-    .after b { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+    .after b { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); }
 
     /* ---------- projects ---------- */
     .projects { background: var(--graphite); }
@@ -403,7 +457,7 @@
     .ferrules { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
     .ferrules li {
       display: flex; align-items: stretch;
-      background: #fff; border: 1px solid var(--steel); border-radius: 3px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--steel); border-radius: 3px; overflow: hidden;
       font-weight: 500; font-size: 0.98rem;
     }
     .ferrules li::before {
@@ -420,6 +474,7 @@
       background: var(--graphite); border-radius: 6px; overflow: hidden;
       box-shadow: 0 34px 50px -34px rgba(20, 24, 27, 0.75);
     }
+    [data-theme="dark"] .viewer { border: 1px solid var(--steel); }
     .viewer-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       padding: 12px 14px 12px 18px; color: var(--on-dark);
@@ -539,7 +594,11 @@
       .hero-cta .btn { flex: 1 1 100%; }
     }
     @media (min-width: 641px) { .st-short { display: none; } }
-    @media (max-width: 380px) { .st-short { display: none; } }
+    @media (max-width: 460px) { .st-short { display: none; } }
+    @media (max-width: 380px) {
+      .header-inner { gap: 12px; }
+      .theme-toggle { width: 34px; height: 34px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -564,6 +623,10 @@
       </nav>
       <div class="header-actions">
         <span class="status"><span class="lamp" aria-hidden="true"></span><span class="st-long">Full site commissioning</span><span class="st-short">Commissioning</span></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+        </button>
         <a class="btn btn-red btn-sm" href="tel:+918200469243">Call</a>
       </div>
     </div>
@@ -947,6 +1010,28 @@
   <script>
     (function () {
       var root = document.documentElement;
+
+      /* theme */
+      var themeBtn = document.getElementById("themeToggle");
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        themeBtn.setAttribute("aria-label", "Switch to " + (t === "dark" ? "light" : "dark") + " theme");
+      }
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      themeBtn.addEventListener("click", function () {
+        var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(t);
+        try { localStorage.setItem("apc-theme", t); } catch (e) {}
+      });
+      if (window.matchMedia) {
+        var mq = matchMedia("(prefers-color-scheme: dark)");
+        var onSystem = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem("apc-theme"); } catch (err) {}
+          if (!saved) applyTheme(e.matches ? "dark" : "light");
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onSystem); else if (mq.addListener) mq.addListener(onSystem);
+      }
 
       /* main switch */
       var mains = document.getElementById("mains");
