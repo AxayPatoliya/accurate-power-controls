@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Accurate Power Control designs and manufactures LT, PCC, MCC, PLC, instrument and electrical control panels in Ahmedabad, Gujarat. C.P.R.I. approved. Full website coming soon — view the company profile.">
-  <meta name="theme-color" content="#0e1216">
+  <meta name="theme-color" content="#f5f6f4">
   <meta property="og:title" content="Accurate Power Control — Electrical control panels, Ahmedabad">
   <meta property="og:description" content="LT, PCC, MCC, PLC and custom control panels. Designed, built, wired and tested in Ahmedabad.">
   <meta property="og:image" content="https://accuratepowercontrol.com/assets/work/control-desk.webp">
@@ -21,6 +21,7 @@
       try { t = localStorage.getItem("apc-theme"); } catch (e) {}
       if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
+      document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#151a1f" : "#f5f6f4";
     })();
   </script>
   <style>
@@ -43,6 +44,7 @@
       --edge-hi: #fff;
       --hinge: #8d948f;
       --ref: #7b858a;
+      --red-fg: var(--red);
       color-scheme: light;
       --graphite: #0e1216;
       --graphite-2: #171c21;
@@ -82,6 +84,7 @@
       --edge-hi: rgba(255, 255, 255, 0.07);
       --hinge: #56616a;
       --ref: #8a959b;
+      --red-fg: #ff6b70;
       color-scheme: dark;
     }
 
@@ -134,7 +137,7 @@
       padding: 8px 12px; border-radius: 3px;
       color: var(--muted);
     }
-    .nav a b { color: var(--red); font-weight: 600; margin-right: 6px; }
+    .nav a b { color: var(--red-fg); font-weight: 600; margin-right: 6px; }
     .nav a:hover { background: var(--chip); color: var(--chip-fg); }
     .nav a:hover b { color: var(--chip-accent); }
     .header-actions { display: flex; align-items: center; gap: 14px; }
@@ -374,7 +377,7 @@
     }
     .ref { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; color: var(--ref); }
     .sym { width: 98px; height: 72px; margin: 24px 0 18px; color: var(--fg); }
-    .sym .acc { stroke: var(--red); }
+    .sym .acc { stroke: var(--red-fg); }
     .cubicle h3 {
       font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1;
       text-transform: uppercase; letter-spacing: 0.02em;
@@ -411,7 +414,7 @@
       background: var(--ral-hi); border: 2px solid var(--fg); border-radius: 50%;
       box-shadow: inset 0 0 0 3px var(--ral-hi), inset 0 0 0 8px var(--red);
     }
-    .line .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--red); font-weight: 600; }
+    .line .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--red-fg); font-weight: 600; }
     .line .n::before { content: "ST-0" counter(st); }
     .line h3 {
       margin-top: 6px;
@@ -1013,8 +1016,10 @@
 
       /* theme */
       var themeBtn = document.getElementById("themeToggle");
+      var themeColor = document.querySelector('meta[name="theme-color"]');
       function applyTheme(t) {
         root.setAttribute("data-theme", t);
+        themeColor.content = t === "dark" ? "#151a1f" : "#f5f6f4";
         themeBtn.setAttribute("aria-label", "Switch to " + (t === "dark" ? "light" : "dark") + " theme");
       }
       applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
